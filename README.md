@@ -1,5 +1,7 @@
 # Inteligência Artificial Local
 
+![Inteligência Artificial Local](assets/banner.svg)
+
 Orquestrador local para executar modelos abertos de linguagem na própria máquina.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
