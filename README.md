@@ -2,55 +2,95 @@
 
 ![Inteligência Artificial Local](assets/banner.svg)
 
-Orquestrador local para executar modelos abertos de linguagem na própria máquina.
+Cliente de chat no terminal para conversar com um **servidor local de modelos**
+compatível com API de chat estilo OpenAI (`POST /v1/chat/completions`), rodando
+na sua própria máquina — sem enviar a conversa para a internet.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17 (10 testes automatizados passando).
 
-## Objetivo
+## O que ele faz (e o que não faz)
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+- Conversa interativa no terminal, com histórico salvo em JSON.
+- Comandos `/limpar`, `/historico` e `/sair` durante a conversa.
+- `--verificar` confere se o servidor local responde (`GET /v1/models`) e lista os modelos anunciados.
+- `--mensagem "texto"` envia uma mensagem só e sai (bom para scripts).
+- Timeout configurável e erros tratados com mensagens claras em português.
+- **Não inclui modelo nenhum** e não baixa nada: quem gera as respostas é o
+  servidor local de modelos que você já tiver instalado e rodando.
+- `--demo` é uma **demonstração offline por regras**, rotulada
+  `[demonstração — sem modelo real]` em toda resposta. Serve para testar a
+  interface sem servidor; não finge ser um modelo.
 
-## Escopo planejado
+## Instalação
 
-- Catálogo de modelos, runtime local, limites de recurso e api local.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
+Só precisa de Python 3.11+ (biblioteca padrão, sem dependências):
 
-## Stack planejada
+```bash
+git clone https://github.com/AllisonGrativol/inteligencia-artificial-local.git
+cd inteligencia-artificial-local
+python3 src/main.py --help
+```
 
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
+## Uso
+
+Testar sem servidor (demonstração honesta):
+
+```bash
+python3 src/main.py --demo
+```
+
+Saída real de uma sessão de demonstração:
+
+```text
+Modo demonstração: respostas locais por regras, SEM modelo real. Comandos: /limpar /historico /sair
+você> oi
+assistente> [demonstração — sem modelo real] Olá! Eu sou só o modo demonstração deste cliente de chat.
+você> /sair
+Até logo!
+```
+
+Com um servidor local de modelos rodando (ajuste endereço, porta e modelo):
+
+```bash
+python3 src/main.py --verificar --url http://127.0.0.1:8080
+python3 src/main.py --url http://127.0.0.1:8080 --modelo meu-modelo
+python3 src/main.py --url http://127.0.0.1:8080 --modelo meu-modelo --mensagem "Explique recursão em 2 linhas"
+```
+
+Opções: `--historico arquivo.json` (padrão `historico.json`), `--timeout segundos`
+(padrão 60). Se o servidor não estiver rodando, o erro diz isso claramente e
+sugere o `--demo`, em vez de travar ou inventar resposta.
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+10 testes, sem rede externa: sobem um servidor falso local (`http.server` em
+thread) e cobrem verificação de saúde, envio, erro HTTP, resposta estranha,
+servidor fora do ar, rótulo da demonstração e histórico em JSON.
+
+## Limites honestos
+
+- Sem um servidor local de modelos rodando, não há conversa real — só o `--demo` por regras.
+- Sem streaming: a resposta chega inteira de uma vez.
+- O histórico é um JSON simples, sem criptografia; não guarde segredos nele.
+- A qualidade das respostas depende 100% do modelo do seu servidor local.
 
 ## Estrutura
 
 ```text
 .
-├── docs/
-│   └── architecture.md
-├── src/
-├── tests/
+├── assets/banner.svg
+├── docs/architecture.md
+├── src/main.py
+├── tests/test_main.py
 ├── .gitignore
 ├── LICENSE
+├── PROMPT-MUSE.md
 └── README.md
 ```
-
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
-
-```bash
-git clone https://github.com/AllisonGrativol/inteligencia-artificial-local.git
-cd inteligencia-artificial-local
-```
-
-## Roadmap
-
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
 
 ## PROMPT PARA COLOCAR NO MUSE
 
