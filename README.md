@@ -2,6 +2,8 @@
 
 ![Inteligência Artificial Local](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Inteligência Artificial Local" width="120"></p>
+
 Cliente de chat no terminal para conversar com um **servidor local de modelos**
 compatível com API de chat estilo OpenAI (`POST /v1/chat/completions`), rodando
 na sua própria máquina — sem enviar a conversa para a internet.
